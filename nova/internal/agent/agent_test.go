@@ -60,7 +60,10 @@ func setup(t *testing.T, s *script) (*Agent, *memory.Memory) {
 	tools.AddBuiltins(reg, mem, nil)
 	p := &persona.Persona{ID: "nova", Name: "Нова", Character: "Ты Нова.", Loc: nil}
 	p.Loc = timeUTC()
-	return New(p, s, mem, reg, trace.New(""), nil, Options{OwnerID: "42", SummarizeEvery: 2}), mem
+	a := New(p, s, mem, reg, trace.New(""), nil, Options{OwnerID: "42", SummarizeEvery: 2})
+	// Background learning writes into the temp dir; let it finish before the dir is removed.
+	t.Cleanup(a.Wait)
+	return a, mem
 }
 
 func TestToolRoundThenAnswer(t *testing.T) {
