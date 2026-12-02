@@ -1,0 +1,32 @@
+{
+  "data_dir": "data",
+  "persona": "personas/nova",
+  "providers": [
+    {"name": "openrouter", "base_url": "https://openrouter.ai/api/v1", "api_key": "${OPENROUTER_API_KEY}",
+     "prices": {"*": [0.15, 0.6]}},
+    {"name": "deepseek", "base_url": "https://api.deepseek.com/v1", "api_key": "${DEEPSEEK_API_KEY}",
+     "prices": {"*": [0.27, 1.1]}},
+    {"name": "openai", "base_url": "https://api.openai.com/v1", "api_key": "${OPENAI_API_KEY}",
+     "prices": {"gpt-4o-mini": [0.15, 0.6], "text-embedding-3-small": [0.02, 0]}}
+  ],
+  "roles": {
+    "reply": [
+      {"provider": "openrouter", "model": "openai/gpt-4o"},
+      {"provider": "deepseek", "model": "deepseek-chat"},
+      {"provider": "openai", "model": "gpt-4o-mini"}
+    ],
+    "light": [
+      {"provider": "deepseek", "model": "deepseek-chat"},
+      {"provider": "openai", "model": "gpt-4o-mini"}
+    ],
+    "embed": [
+      {"provider": "openai", "model": "text-embedding-3-small"}
+    ]
+  },
+  "context_tokens": 12000,
+  "reply_tokens": 800,
+  "max_rounds": 6,
+  "daily_budget_usd": 2,
+  "telegram": {"token": "${TELEGRAM_BOT_TOKEN}", "owner_id": "${NOVA_OWNER_ID}"},
+  "log_level": "info"
+}
